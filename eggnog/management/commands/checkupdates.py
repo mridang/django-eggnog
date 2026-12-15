@@ -31,7 +31,7 @@ class Command(BaseCommand):
         """
         Main management command method that starts the checking process.
         """
-        print "Checking for updates from PyPi"
+        print("Checking for updates from PyPi")
 
         for pkg in get_pkglist():
 
@@ -53,8 +53,8 @@ class Command(BaseCommand):
             newest = get_highest_version(versions)
             if newest != current:
                 if parse_version(current) < parse_version(newest):
-                    print " * Updates for %s are available. You have %s and the latest is %s." % (package, current, newest)
+                    print(" * Updates for %s are available. You have %s and the latest is %s." % (package, current, newest))
                 else:
-                    print " * No updates are available for %s." % (package) 
+                    print(" * No updates are available for %s." % (package))
             Update.objects.create(package=package, installed=current, available=newest)
                 

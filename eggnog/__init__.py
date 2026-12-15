@@ -4,7 +4,7 @@ def periodicallycheckforupdates():
     """
     try:
         from apscheduler.scheduler import Scheduler
-    except ImportError, i:
+    except ImportError:
         return
     else:
         sched = Scheduler()
@@ -17,7 +17,7 @@ def periodicallycheckforupdates():
             try:
                 from django.core import management
                 management.call_command('checkupdates', verbosity=0, interactive=False)
-            except Exception, e:
-                print e
+            except Exception as e:
+                print(e)
 
         sched.start()
