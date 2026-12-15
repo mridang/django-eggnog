@@ -1,4 +1,4 @@
-def periodicallycheckforupdates():
+def schedule_update_checks(interval):
     """
     Initialises and starts the advanced Python scheduler
     """
