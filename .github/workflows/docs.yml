@@ -36,6 +36,7 @@ jobs:
                     options:
                       show_source: true
                       show_root_heading: true
+                      show_if_no_docstring: true
           YML
           cd build/site
           printf "# API\n\n" > docs/index.md
