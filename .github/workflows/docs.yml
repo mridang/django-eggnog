@@ -28,12 +28,21 @@ jobs:
           cat > build/pdoc_django.py <<'PY'
           import sys
           from pathlib import Path
-          from unittest import mock
+          import types
           import django
           from django.conf import settings
 
+          class Stub:
+              def __init__(self, *args, **kwargs):
+                  pass
+
+              def __repr__(self):
+                  return 'Stub'
+
           for name in ('yolk', 'yolk.setuptools_support', 'yolk.yolklib', 'yolk.pypi'):
-              sys.modules[name] = mock.MagicMock()
+              module = types.ModuleType(name)
+              module.__getattr__ = lambda attr: Stub
+              sys.modules[name] = module
           pkg = sys.argv[1]
           settings.configure(
               INSTALLED_APPS=[
