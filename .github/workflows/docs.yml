@@ -23,7 +23,7 @@ jobs:
 
       - name: Generate Docs
         run: |
-          pip install mkdocs mkdocstrings-python django>=4.2,<5
+          pip install mkdocs mkdocstrings-python
           mkdir -p build/site/docs
           cat > build/site/mkdocs.yml <<'YML'
           site_name: API
