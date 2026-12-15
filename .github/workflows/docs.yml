@@ -2,7 +2,7 @@ name: Generate Docs
 
 on:
   push:
-    branches: [spike/base-api]
+    branches: [spike/base-api-mkdocs]
   pull_request:
 
 permissions:
@@ -23,42 +23,12 @@ jobs:
 
       - name: Generate Docs
         run: |
-          pip install "pdoc>=15,<16" "django>=4.2,<5" "setuptools<81"
-          mkdir -p build
-          cat > build/pdoc_django.py <<'PY'
-          import sys
-          from pathlib import Path
-          import types
-          import django
-          from django.conf import settings
-
-          class Stub:
-              def __init__(self, *args, **kwargs):
-                  pass
-
-              def __repr__(self):
-                  return 'Stub'
-
-          for name in ('yolk', 'yolk.setuptools_support', 'yolk.yolklib', 'yolk.pypi'):
-              module = types.ModuleType(name)
-              module.__getattr__ = lambda attr: Stub
-              sys.modules[name] = module
-          pkg = sys.argv[1]
-          settings.configure(
-              INSTALLED_APPS=[
-                  'django.contrib.admin', 'django.contrib.auth',
-                  'django.contrib.contenttypes', 'django.contrib.sessions',
-                  'django.contrib.messages', pkg,
-              ],
-              DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},
-              DEFAULT_AUTO_FIELD='django.db.models.AutoField',
-              DEBUG=False,
-          )
-          django.setup()
-          import pdoc
-          pdoc.pdoc(pkg, '!%s.migrations' % pkg, output_directory=Path(sys.argv[2]))
-          PY
-          PYTHONPATH=. python build/pdoc_django.py eggnog build/docs
+          pip install mkdocs
+          mkdir -p build/site/docs
+          printf "site_name: django-eggnog\n" > build/site/mkdocs.yml
+          printf "# django-eggnog\n\nDisplays available egg updates from PyPi.\n" > build/site/docs/index.md
+          cd build/site
+          mkdocs build -f mkdocs.yml -d ../docs
 
       - name: Archive Docs
         run: tar -cf "build/docs-${{ github.event.pull_request.head.sha || github.sha }}.tar" -C build/docs .
