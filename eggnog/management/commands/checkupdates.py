@@ -13,13 +13,12 @@ class Command(BaseCommand):
     """
     Custom management command for checking for package updates.
     """
-    help = 'Checks for package updates from PyPi'
+    help = 'Checks for package updates from the package index'
 
-    threads = []
     dists = Distributions()
     pypi = CheeseShop()
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, stdout, *args, **kwargs):
         """
         Initializer for the management commands to flush stale data.
         """
@@ -27,7 +26,7 @@ class Command(BaseCommand):
 
         Update.objects.all().delete()
 
-    def handle(self, *args, **options):
+    def handle(self, dry_run, *args, **options):
         """
         Main management command method that starts the checking process.
         """
